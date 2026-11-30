@@ -7,10 +7,21 @@ DELETE FROM user WHERE user_id = ?;*/
 SELECT * FROM user;
 SELECT * from medical_record;
 SELECT * FROM medical_conditions;
+SELECT * FROM shelter;
 */
-SELECT * from animal;
-SELECT * from tag;
 
+
+SELECT * from animal;
+SELECT * from animal_tag;
+SELECT * FROM medical_history WHERE animal_id = 2;
+
+
+
+/* MEDICAL HISTORY SELECTION
+SELECT * FROM medical_history WHERE animal_id = ?;
+SELECT * FROM medical_record WHERE animal_id = ?;
+SELECT * FROM medical_conditions WHERE animal_id = ?;
+*/
 
 /*THIS FAILS WHEN SHELTER ALREADY EXISTS
 
@@ -71,4 +82,61 @@ VALUES
         (7, "very intelligent"),
         (8, "orange tabby"),
         (9, "needs lots of attention"),
-        (10, "small dog");*/
+        (10, "small dog");
+
+        INSERT INTO medical_record (animal_id, is_fixed, is_vaccinated)
+        VALUES 
+        (1, "SPAYED", "YES"),
+        (2, "NEUTERED", "NO"),
+        (3, "NONE", "NO"),
+        (4, "UNKNOWN", "UNKNOWN"),
+        (5, "SPAYED", "UNKNOWN"),
+        (6, "NEUTERED", "YES"),
+        (7, "NONE", "NO"),
+        (8, "NONE", "YES"),
+        (9, "UNKNOWN", "YES"),
+        (10, "SPAYED", "YES");
+
+        INSERT INTO medical_conditions (animal_id, description) VALUES
+        (1, "underweight"),
+        (1, "eye infection"),
+        (1, "breathing issues"),
+        (2, "missing a leg"),
+        (3, "broke a leg and is in a cast"),
+        (4, "overweight"),
+        (4, " diabetic"),
+        (6, "blind"),
+        (7, "deaf"),
+        (7, "eye infection"),
+        (8, "UTI"),
+        (9, "has a severe wobble"),
+        (9, "breathing issues");*/
+
+/*QUERY FOR ANIMAL MEDICAL HISTORY COMPLETE INFORMATION
+
+CREATE OR REPLACE VIEW medical_history AS
+SELECT
+    a.animal_id,
+    a.name,
+    a.age,
+    a.species,
+    r.is_fixed,
+    r.is_vaccinated,
+    COALESCE(
+        GROUP_CONCAT(c.description ORDER BY c.description SEPARATOR '\n\n'),
+        'None'
+    ) AS medical_conditions
+FROM animal AS a
+JOIN medical_record AS r
+    ON a.animal_id = r.animal_id
+LEFT JOIN medical_conditions AS c
+    ON r.animal_id = c.animal_id
+GROUP BY
+    a.animal_id,
+    a.name,
+    a.age,
+    a.species,
+    r.is_fixed,
+    r.is_vaccinated;
+
+SELECT * FROM medical_history;*/
