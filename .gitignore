@@ -1,0 +1,6 @@
+# build output (Maven recreates this every time you run the app)
+target/
+
+# Mac and editor files
+.DS_Store
+.vscode/

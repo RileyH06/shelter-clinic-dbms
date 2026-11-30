@@ -178,11 +178,6 @@ public class UpdateAnimalController {
             customTag.requestFocus();
             return false;
         }
-        if (tag.split("\\s+").length > 5) {
-            tagStatus.setText("Tags can be at most 5 words.");
-            customTag.requestFocus();
-            return false;
-        }
 
         for (var node : tagChoices.getChildren()) {
             CheckBox choice = (CheckBox) node;
