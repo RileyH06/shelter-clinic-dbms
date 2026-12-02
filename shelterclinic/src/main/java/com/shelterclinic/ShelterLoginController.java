@@ -33,7 +33,6 @@ public class ShelterLoginController {
 
         //System.out.println("ID: " + id + "\nPASSWORD: " + password);
 
-
     int shelterId;
     try {
         shelterId = Integer.parseInt(id);

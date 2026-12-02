@@ -41,7 +41,19 @@
                             </items>
                         </ComboBox>
 
-                        <Label text="Vaccinated" labelFor="$vaccinatedCombobox" style="-fx-font-weight: bold;"/>
+                        <Label text="Fixed status" labelFor="$fixedComboBox" style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="fixedComboBox" promptText="Select">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="SPAYED"/>
+                                    <String fx:value="NEUTERED"/>
+                                    <String fx:value="NONE"/>
+                                    <String fx:value="UNKNOWN"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+
+                        <Label text="Vaccinated" labelFor="$vaccinatedComboBox" style="-fx-font-weight: bold;"/>
                         <ComboBox fx:id="vaccinatedComboBox" promptText="Select">
                             <items>
                                 <FXCollections fx:factory="observableArrayList">

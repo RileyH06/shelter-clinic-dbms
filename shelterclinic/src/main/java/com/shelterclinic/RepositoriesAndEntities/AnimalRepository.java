@@ -183,6 +183,11 @@ public static List<Animal> getAllAnimals() throws SQLException {
 }
 
 public static List<Animal> findAnimals(String species, String vaccinated, List<String> tags) throws SQLException {
+    return findAnimals(species, null, vaccinated, tags);
+}
+
+public static List<Animal> findAnimals(String species, String fixed, String vaccinated, List<String> tags)
+        throws SQLException {
     String matchTags = "";
     if (!tags.isEmpty()) {
         String placeholders = String.join(", ", Collections.nCopies(tags.size(), "?"));
@@ -196,6 +201,7 @@ public static List<Animal> findAnimals(String species, String vaccinated, List<S
             + "LEFT JOIN medical_record r ON r.animal_id = a.animal_id "
             + "WHERE (? IS NULL OR a.species = ?) "
             + "AND (? IS NULL OR COALESCE(r.is_vaccinated, 'UNKNOWN') = ?) "
+            + "AND (? IS NULL OR COALESCE(r.is_fixed, 'UNKNOWN') = ?) "
             + matchTags
             + "ORDER BY a.animal_id, t.tag_name";
 
@@ -207,8 +213,10 @@ public static List<Animal> findAnimals(String species, String vaccinated, List<S
         statement.setString(2, species);
         statement.setString(3, vaccinated);
         statement.setString(4, vaccinated);
+        statement.setString(5, fixed);
+        statement.setString(6, fixed);
         for (int i = 0; i < tags.size(); i++) {
-            statement.setString(5 + i, tags.get(i));
+            statement.setString(7 + i, tags.get(i));
         }
         try (var rows = statement.executeQuery()) {
             while (rows.next()) {

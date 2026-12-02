@@ -25,6 +25,7 @@ public class HomePageController {
     @FXML private Button admitBtn;
     @FXML private Button loginButton;
     @FXML private ComboBox<String> speciesComboBox;
+    @FXML private ComboBox<String> fixedComboBox;
     @FXML private ComboBox<String> vaccinatedComboBox;
     @FXML private FlowPane tagChoices;
     @FXML private Label tagFilterStatus;
@@ -126,18 +127,19 @@ public class HomePageController {
     @FXML
     private void applyFilters() {
         String species = speciesComboBox.getValue();
+        String fixed = fixedComboBox.getValue();
         String vaccinated = vaccinatedComboBox.getValue();
         var tags = tagChoices.getChildren().stream()
                 .map(CheckBox.class::cast)
                 .filter(CheckBox::isSelected)
                 .map(CheckBox::getText)
                 .collect(Collectors.toList());
-        boolean filtering = species != null || vaccinated != null || !tags.isEmpty();
+        boolean filtering = species != null || fixed != null || vaccinated != null || !tags.isEmpty();
         animalTable.setPlaceholder(new Label(filtering ? "No animals match these filters."
                 : "No animals available for adoption."));
 
         try {
-            animalTable.getItems().setAll(AnimalRepository.findAnimals(species, vaccinated, tags));
+            animalTable.getItems().setAll(AnimalRepository.findAnimals(species, fixed, vaccinated, tags));
         } catch (SQLException e) {
             animalTable.getItems().clear();
             animalTable.setPlaceholder(new Label("Could not load animals from the database."));
@@ -147,6 +149,7 @@ public class HomePageController {
     @FXML
     private void clearFilters() {
         speciesComboBox.setValue(null);
+        fixedComboBox.setValue(null);
         vaccinatedComboBox.setValue(null);
         for (var choice : tagChoices.getChildren()) {
             ((CheckBox) choice).setSelected(false);
